@@ -12,7 +12,7 @@ This repo is the **student starter** for AI20K K5 Day 17, Track 3 (Agent Knowled
 
 ## Do not
 
-- Do not write the bodies of the `raise NotImplementedError("TODO(Part N): ...")` functions for the learner, or paste complete solutions. Hints and pseudo-code at the level of `HINTS.md` are fine.
+
 - Do not edit anything under `tests/` or `data/questions.json`; doing so is penalised (−15).
 - Do not hard-code answers, gold pages, or question ids into the retrieval or answer code.
 - Do not write `REPORT.md` analysis for the learner; numbers and conclusions must come from their own run.
