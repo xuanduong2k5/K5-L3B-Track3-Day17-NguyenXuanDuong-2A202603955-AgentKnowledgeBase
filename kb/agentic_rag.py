@@ -13,12 +13,13 @@ until the evidence is sufficient or the step budget runs out.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
-import sys
 from functools import lru_cache
+from pathlib import Path
 
-from . import llm
+from . import config, llm
 from .crawl import load_pages
 from .flat_rag import format_chunks, generate
 from .retriever import get_retriever
@@ -452,3 +453,42 @@ def answer(question: str, max_steps: int = 4) -> dict:
         "trace": trace,
         "context_tokens": context_tokens
     }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run agentic retrieval and save its trace.")
+    parser.add_argument(
+        "--trace-out",
+        type=Path,
+        default=config.OUT / "agentic_trace.jsonl",
+        help="JSONL output path (default: out/agentic_trace.jsonl)",
+    )
+    parser.add_argument("question", nargs="*", help="Question to answer")
+    args = parser.parse_args()
+
+    question = " ".join(args.question).strip()
+    if not question:
+        question = "Can I use the 3D view together with map mode?"
+
+    result = answer(question)
+    record = {
+        "question": question,
+        "answer": result["answer"],
+        "pages": result["pages"],
+        "steps": result["steps"],
+        "sufficient": result["sufficient"],
+        "context_tokens": result["context_tokens"],
+        "trace": result["trace"],
+    }
+
+    args.trace_out.parent.mkdir(parents=True, exist_ok=True)
+    with args.trace_out.open("a", encoding="utf-8") as trace_file:
+        trace_file.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+    print("\n" + result["answer"])
+    print("\npages:", ", ".join(result["pages"]))
+    print(f"\nTrace appended to {args.trace_out}")
+
+
+if __name__ == "__main__":
+    main()

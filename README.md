@@ -182,6 +182,8 @@ Ba tool cho sẵn: `search`, `open_page` (cả trang, cắt ở `PAGE_CHARS`), `
 python -m kb.agentic_rag "Can I use the 3D view together with map mode?"
 ```
 
+Mỗi lần chạy CLI sẽ append một record JSONL (câu hỏi, câu trả lời, trang nguồn và trace từng bước) vào `out/agentic_trace.jsonl`. Đổi vị trí file bằng `--trace-out PATH`.
+
 **Checkpoint 3:** in trace (`steps`) cho 3 câu: một câu dừng ngay bước 1, một câu phải `follow_links`, một câu unanswerable (q24/q25). Agentic tốn thêm bao nhiêu lời gọi LLM so với flat? Ghi chú: Pi-Serini (Hsu, Yang & Lin 2026) cho thấy BM25 được tinh chỉnh tốt, đủ độ sâu truy hồi, cộng một agent có tool `search`/`browse`/`read` đã đủ mạnh cho deep research, nên đừng vội kết luận cần embedding trước khi thử tăng `k` hoặc chỉnh BM25.
 
 ---
